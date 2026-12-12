@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBAN VIBE | Tienda de Ropa Exclusiva</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            accent: '#f43f5e',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-800 antialiased selection:bg-rose-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gray-900 text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
+        🚀 Envío gratis en compras mayores a $60.000 COP | 3 cuotas sin interés con Kkiop/Addi
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-black tracking-tighter text-gray-900 flex items-center gap-2">
+                <span class="bg-rose-500 text-white w-9 h-9 rounded-xl flex items-center justify-center text-lg font-bold">U</span>
+                URBAN<span class="text-rose-500">VIBE</span>
+            </a>
+
+            <!-- Navigation Desktop -->
+            <nav class="hidden md:flex items-center space-x-8 font-semibold text-sm text-gray-600">
+                <a href="#inicio" class="hover:text-rose-500 transition">Inicio</a>
+                <a href="#tendencias" class="hover:text-rose-500 transition">Tendencias</a>
+                <a href="#productos" class="hover:text-rose-500 transition">Catálogo</a>
+                <a href="#testimonios" class="hover:text-rose-500 transition">Reseñas</a>
+                <a href="#contacto" class="hover:text-rose-500 transition">Contacto</a>
+            </nav>
+
+            <!-- Actions / Cart -->
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleCart()" class="relative bg-gray-100 hover:bg-rose-50 text-gray-800 hover:text-rose-500 p-3 rounded-full transition flex items-center justify-center">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-rose-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="md:hidden text-gray-700 p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-6 py-4 space-y-3 font-medium">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-rose-500">Inicio</a>
+            <a href="#tendencias" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-rose-500">Tendencias</a>
+            <a href="#productos" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-rose-500">Catálogo</a>
+            <a href="#testimonios" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-rose-500">Reseñas</a>
+            <a href="#contacto" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-rose-500">Contacto</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative bg-gray-900 text-white overflow-hidden py-24 lg:py-32">
+        <div class="absolute inset-0 opacity-40 mix-blend-overlay">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1920&auto=format&fit=crop" alt="Hero Background" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-900/80 to-transparent"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl space-y-6">
+                <span class="inline-flex items-center gap-2 bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
+                    <i class="fa-solid fa-fire"></i> Colección Otoño / Invierno 2025
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-none">
+                    Define tu estilo. <br>Viste <span class="text-rose-500">sin límites.</span>
+                </h1>
+                <p class="text-gray-300 text-lg sm:text-xl font-normal leading-relaxed">
+                    Prendas de alta calidad diseñadas para destacar en la ciudad. Comodidad, actitud y tendencias globales al alcance de un clic.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#productos" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-8 py-4 rounded-xl text-center shadow-lg shadow-rose-500/30 transition transform hover:-translate-y-0.5">
+                        Explorar Colección
+                    </a>
+                    <a href="#tendencias" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold px-8 py-4 rounded-xl text-center border border-white/10 transition">
+                        Ver Tendencias
+                    </a>
+                </div>
+                <!-- Trust badges -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-gray-800 text-gray-400 text-xs font-semibold">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-rose-500 text-base"></i> Compra 100% Segura
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-truck-fast text-rose-500 text-base"></i> Envíos Nacionales
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left text-rose-500 text-base"></i> Cambios Fáciles
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories / Tendencias -->
+    <section id="tendencias" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs uppercase tracking-widest font-extrabold text-rose-500">Categorías Top</h2>
+                <h3 class="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">Diseñado para cada momento</h3>
+                <p class="text-gray-600">Encuentra los outfits perfectos para destacar esta temporada.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Cat 1 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop" alt="Streetwear" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
+                        <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">Lo más vendido</span>
+                        <h4 class="text-2xl font-black">Streetwear Urbano</h4>
+                        <p class="text-sm text-gray-300 mt-1">Hoodies, joggers y chaquetas oversize.</p>
+                    </div>
+                </div>
+                <!-- Cat 2 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?q=80&w=800&auto=format&fit=crop" alt="Casual Chic" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
+                        <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">Elegancia Moderna</span>
+                        <h4 class="text-2xl font-black">Casual Chic</h4>
+                        <p class="text-sm text-gray-300 mt-1">Blazers, camisas lino y pantalones sastrería.</p>
+                    </div>
+                </div>
+                <!-- Cat 3 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop" alt="Denim & Basics" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
+                        <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">Esenciales</span>
+                        <h4 class="text-2xl font-black">Denim & Basics</h4>
+                        <p class="text-sm text-gray-300 mt-1">Jeans perfect fit y camisetas algodón premium.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Catalog -->
+    <section id="productos" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div class="space-y-4">
+                    <h2 class="text-xs uppercase tracking-widest font-extrabold text-rose-500">Catálogo Exclusivo</h2>
+                    <h3 class="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">Novedades Destacadas</h3>
+                </div>
+                <!-- Filter buttons -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                    <button onclick="filterProducts('all')" class="filter-btn active bg-gray-900 text-white font-semibold text-xs px-5 py-2.5 rounded-full transition">Todos</button>
+                    <button onclick="filterProducts('hoodie')" class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs px-5 py-2.5 rounded-full transition">Hoodies</button>
+                    <button onclick="filterProducts('jacket')" class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs px-5 py-2.5 rounded-full transition">Chaquetas</button>
+                    <button onclick="filterProducts('shirt')" class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs px-5 py-2.5 rounded-full transition">Camisas</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Producto 1 -->
+                <div class="product-card group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="hoodie">
+                    <div class="relative bg-gray-100 h-80 overflow-hidden">
+                        <span class="absolute top-3 left-3 z-10 bg-rose-500 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md">Nuevo</span>
+                        <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=600&auto=format&fit=crop" alt="Hoodie Oversize Noir" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-gray-400 uppercase">Hoodies</span>
+                            <h4 class="font-bold text-gray-900 text-base mt-1">Hoodie Oversize Noir</h4>
+                            <div class="text-rose-500 font-black text-lg mt-2">$89.000 COP</div>
+                        </div>
+                        <button onclick="addToCart('Hoodie Oversize Noir', 89000, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=600&auto=format&fit=crop')" class="w-full bg-gray-900 hover:bg-rose-500 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="jacket">
+                    <div class="relative bg-gray-100 h-80 overflow-hidden">
+                        <span class="absolute top-3 left-3 z-10 bg-gray-900 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md">Más Vendido</span>
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=600&auto=format&fit=crop" alt="Chaqueta Bomber Urban" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-gray-400 uppercase">Chaquetas</span>
+                            <h4 class="font-bold text-gray-900 text-base mt-1">Chaqueta Bomber Urban</h4>
+                            <div class="text-rose-500 font-black text-lg mt-2">$145.000 COP</div>
+                        </div>
+                        <button onclick="addToCart('Chaqueta Bomber Urban', 145000, 'https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=600&auto=format&fit=crop')" class="w-full bg-gray-900 hover:bg-rose-500 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="shirt">
+                    <div class="relative bg-gray-100 h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?q=80&w=600&auto=format&fit=crop" alt="Camisa Lino Oversize" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-gray-400 uppercase">Camisas</span>
+                            <h4 class="font-bold text-gray-900 text-base mt-1">Camisa Lino Arena</h4>
+                            <div class="text-rose-500 font-black text-lg mt-2">$78.000 COP</div>
+                        </div>
+                        <button onclick="addToCart('Camisa Lino Arena', 78000, 'https://images.unsplash.com/photo-1603252109303-2751441dd157?q=80&w=600&auto=format&fit=crop')" class="w-full bg-gray-900 hover:bg-rose-500 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product-card group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="hoodie">
+                    <div class="relative bg-gray-100 h-80 overflow-hidden">
+                        <span class="absolute top-3 left-3 z-10 bg-rose-500 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md">-20%</span>
+                        <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=600&auto=format&fit=crop" alt="Hoodie Minimal Pastel" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-gray-400 uppercase">Hoodies</span>
+                            <h4 class="font-bold text-gray-900 text-base mt-1">Hoodie Minimal Pastel</h4>
+                            <div class="flex items-center gap-3 mt-2">
+                                <span class="text-rose-500 font-black text-lg">$95.000 COP</span>
+                                <span class="text-gray-400 text-sm line-through">$120.000 COP</span>
+                            </div>
+                        </div>
+                        <button onclick="addToCart('Hoodie Minimal Pastel', 95000, 'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=600&auto=format&fit=crop')" class="w-full bg-gray-900 hover:bg-rose-500 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Social Proof -->
+    <section id="testimonios" class="py-24 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs uppercase tracking-widest font-extrabold text-rose-500">Reseñas Reales</h2>
+                <h3 class="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">Lo que dicen nuestros clientes</h3>
+                <p class="text-gray-600">Más de 5,000 clientes felices en todo el país visten Urban Vibe.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonio 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-700 italic">"La calidad de la tela del hoodie es increíble. Superó mis expectativas y llegó súper rápido a Bogotá."</p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 mt-6 border-t border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Camila R." class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">Camila Restrepo</h4>
+                            <span class="text-xs text-gray-400">Bogotá D.C.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-700 italic">"Excelente atención al cliente y la chaqueta bomber queda perfecta. Ya hice mi segundo pedido."</p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 mt-6 border-t border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="Mateo M." class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">Mateo Mejía</h4>
+                            <span class="text-xs text-gray-400">Medellín</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-700 italic">"Me encanta el estilo oversize. El fit es exactamente como se ve en las fotos. Recomendadísimo."</p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 mt-6 border-t border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=150&auto=format&fit=crop" alt="Valeria S." class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">Valeria Soto</h4>
+                            <span class="text-xs text-gray-400">Cali</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter / Contact -->
+    <section id="contacto" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <span class="bg-rose-500/20 text-rose-400 text-xs font-bold px-3 py-1 rounded-full uppercase">Únete al club</span>
+            <h2 class="text-3xl sm:text-5xl font-black tracking-tight">Obtén un 15% de descuento en tu primer pedido</h2>
+            <p class="text-gray-400 max-w-lg mx-auto">Suscríbete a nuestro boletín y recibe acceso anticipado a nuevas colecciones y promos exclusivas.</p>
+            <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto pt-4">
+                <input type="email" required placeholder="Tu correo electrónico" class="flex-1 px-5 py-4 rounded-xl bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-rose-500 text-sm">
+                <button type="submit" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-8 py-4 rounded-xl text-sm transition shadow-lg shadow-rose-500/30">Suscribirme</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-12 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2 text-white font-bold text-lg">
+                <span class="bg-rose-500 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">U</span>
+                URBAN VIBE
+            </div>
+            <p class="text-xs">© 2025 Urban Vibe Co. Todos los derechos reservados.</p>
+            <div class="flex space-x-6 text-lg">
+                <a href="#" class="hover:text-rose-500 transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-rose-500 transition"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#" class="hover:text-rose-500 transition"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-over Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-gray-950/60 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
+                <!-- Cart Header -->
+                <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                    <h3 class="text-lg font-black text-gray-900 flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping text-rose-500"></i> Tu Carrito (<span id="cart-count">0</span>)
+                    </h3>
+                    <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-700 p-2">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <p class="text-gray-400 text-center py-12 text-sm">Tu carrito está vacío 🛍️</p>
+                </div>
+
+                <!-- Cart Footer -->
+                <div class="p-6 border-t border-gray-100 bg-gray-50 space-y-4">
+                    <div class="flex justify-between items-center text-base font-bold text-gray-900">
+                        <span>Subtotal:</span>
+                        <span id="cart-subtotal" class="text-rose-500">$0 COP</span>
+                    </div>
+                    <button onclick="checkoutWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl text-center shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Finalizar Pedido por WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Cart & Filtering -->
+    <script>
+        let cart = [];
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function addToCart(name, price, img) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, img, qty: 1 });
+            }
+            updateCartUI();
+            toggleCart();
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const count = document.getElementById('cart-count');
+            const itemsContainer = document.getElementById('cart-items');
+            const subtotalEl = document.getElementById('cart-subtotal');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.innerText = totalQty;
+            count.innerText = totalQty;
+            subtotalEl.innerText = `$${totalPrice.toLocaleString('es-CO')} COP`;
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p class="text-gray-400 text-center py-12 text-sm">Tu carrito está vacío 🛍️</p>';
+                return;
+            }
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-4 bg-white p-3 rounded-xl border border-gray-100 shadow-sm">
+                    <img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-gray-900 text-sm">${item.name}</h4>
+                        <div class="text-rose-500 font-bold text-xs mt-1">$${item.price.toLocaleString('es-CO')} x ${item.qty}</div>
+                    </div>
+                    <button onclick="removeFromCart('${item.name}')" class="text-gray-400 hover:text-rose-500 p-2">
+                        <i class="fa-solid fa-trash text-sm"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            // Update buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-gray-900', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-100', 'text-gray-700');
+            event.target.classList.add('bg-gray-900', 'text-white');
+
+            // Filter cards
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return alert('Tu carrito está vacío');
+            let message = "Hola *Urban Vibe*, quiero hacer el siguiente pedido:%0A%0A";
+            let total = 0;
+            cart.forEach(item => {
+                message += `• ${item.qty}x ${item.name} - $${(item.price * item.qty).toLocaleString('es-CO')} COP%0A`;
+                total += item.price * item.qty;
+            });
+            message += `%0A*Total a pagar:* $${total.toLocaleString('es-CO')} COP%0AQuedo atento para coordinar pago y envío. ¡Gracias!`;
+            window.open(`https://wa.me/573000000000?text=${message}`, '_blank');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            alert('¡Gracias por suscribirte! Revisa tu correo para reclamar tu 15% de descuento.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
